@@ -766,8 +766,12 @@ body.dark-mode #chatbot-toggle {
     .loader-bar {
       height: 100%;
       background: linear-gradient(90deg, #58a6ff, #1f6feb, #58a6ff);
-      animation: load 1.8s ease-in-out infinite;
+      width: 0%;
+      animation: fill 2.5s ease-out forwards;
       border-radius: 2px;
+    }
+    @keyframes fill {
+      to { width: 100%; }
     }
     @keyframes load {
       0% { transform: translateX(-100%) scaleX(0.3); }
@@ -1051,7 +1055,7 @@ setTimeout(() => {
   document.body.classList.remove('loading');
   document.getElementById('loader').classList.add('hidden');
   document.querySelector('.paper').classList.add('show');
-}, 2800);
+}, 1700);
 </script>
 
 
