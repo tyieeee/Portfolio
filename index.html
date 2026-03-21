@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Archie Dela Cruz Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;700&family='JetBrains Mono':wght@400;500&display=swap" rel="stylesheet"/>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -736,9 +736,73 @@ body.dark-mode #chatbot-toggle {
   line-height: 1.8;
 }
 
+    /* Minimalist IT Loader - Simple Dark Design */
+    #loader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: #0d1117;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      font-family: 'JetBrains Mono', monospace;
+      color: #58a6ff;
+      transition: opacity 0.5s ease-out;
+    }
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-bar-container {
+      width: 280px;
+      height: 3px;
+      background: #21262d;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .loader-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #58a6ff, #1f6feb, #58a6ff);
+      animation: load 1.8s ease-in-out infinite;
+      border-radius: 2px;
+    }
+    @keyframes load {
+      0% { transform: translateX(-100%) scaleX(0.3); }
+      50% { transform: translateX(100%) scaleX(0.7); }
+      100% { transform: translateX(400%) scaleX(0.3); }
+    }
+    .loader-text {
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+    .paper {
+      opacity: 0;
+      transition: opacity 0.5s ease-in;
+    }
+    .paper.show {
+      opacity: 1;
+    }
+    body.loading {
+      overflow: hidden;
+    }
+    @media (max-width: 600px) {
+      .loader-bar-container { width: 220px; }
+      .loader-text { font-size: 0.85rem; }
+    }
   </style>
 </head>
-<body>
+<body class="loading">
+  <!-- Minimalist IT Loader -->
+  <div id="loader">
+    <div class="loader-bar-container">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loader-text">Loading...</div>
+  </div>
 
 <div class="paper">
 
@@ -981,6 +1045,13 @@ checkDarkMode();
 
 const observer = new MutationObserver(checkDarkMode);
 observer.observe(document.body,{attributes:true,attributeFilter:["class"]});
+
+// Minimalist Loader
+setTimeout(() => {
+  document.body.classList.remove('loading');
+  document.getElementById('loader').classList.add('hidden');
+  document.querySelector('.paper').classList.add('show');
+}, 2800);
 </script>
 
 
